@@ -44,7 +44,8 @@ requirements:
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
     - ${{ stdlib('c') }}
-    - cmake
+    # OpenROAD's dependency installer uses CMake 3.31; LEMON's CMakeLists does not work with CMake 4
+    - cmake 3.31.*
     - ninja
     - make
     - pkg-config
