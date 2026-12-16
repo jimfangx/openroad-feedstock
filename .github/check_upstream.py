@@ -10,9 +10,9 @@ library. Writes `updated` and `version` to $GITHUB_OUTPUT when run in GitHub Act
 """
 
 import hashlib
-import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -27,14 +27,18 @@ ORTOOLS_URL = (
 RECIPE = Path(__file__).resolve().parents[1] / "recipe" / "recipe.yaml"
 
 
-def fetch(url: str, api: bool = False) -> bytes:
-    request = urllib.request.Request(url)
-    if api:
-        request.add_header("Accept", "application/vnd.github+json")
-        if os.environ.get("GITHUB_TOKEN"):
-            request.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
-    with urllib.request.urlopen(request, timeout=120) as response:
+def fetch(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=120) as response:
         return response.read()
+
+
+def upstream_tags() -> list:
+    """Tag names from `git ls-remote` (no GitHub API quota or token needed)."""
+    output = subprocess.run(
+        ["git", "ls-remote", "--tags", "--refs", f"https://github.com/{UPSTREAM_REPO}.git"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    return [line.split("refs/tags/", 1)[1] for line in output.splitlines() if "refs/tags/" in line]
 
 
 def version_key(version: str):
@@ -45,14 +49,7 @@ def version_key(version: str):
 
 
 def latest_upstream() -> str:
-    tags = []
-    page = 1
-    while True:
-        batch = json.loads(fetch(f"https://api.github.com/repos/{UPSTREAM_REPO}/tags?per_page=100&page={page}", api=True))
-        if not batch:
-            break
-        tags += [tag["name"] for tag in batch if TAG_PATTERN.match(tag["name"])]
-        page += 1
+    tags = [tag for tag in upstream_tags() if TAG_PATTERN.match(tag)]
     if not tags:
         raise ValueError("no YYQn release tags found upstream")
     return max(tags, key=version_key)

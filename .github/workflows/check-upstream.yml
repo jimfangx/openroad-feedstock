@@ -26,8 +26,6 @@ jobs:
 
       - name: Bump recipe if upstream has a newer release
         id: bump
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/check_upstream.py
 
       - name: Commit and push the bump
