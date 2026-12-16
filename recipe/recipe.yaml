@@ -65,6 +65,8 @@ requirements:
     - yaml-cpp
     - tk 8.6.*
     - zlib
+    # src/tst (test fixtures) is built even with ENABLE_TESTS=OFF
+    - gtest 1.17.*
   # run: none extra (libortools.so ships in this package; the rest come from run_exports)
 
 tests:
