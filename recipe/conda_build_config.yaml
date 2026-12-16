@@ -1,0 +1,15 @@
+# Upload target for the ucb-bar Anaconda channel (see conda-forge.yml)
+channel_targets:
+  - ucb-bar main
+
+# The bundled OR-Tools binary release is built on AlmaLinux 9 (glibc 2.34).
+c_stdlib_version:
+  - "2.34"
+
+# OpenROAD needs Python headers at build time but is built without the Python
+# module, so build a single variant instead of one per Python version.
+python:
+  - 3.12.* *_cpython
+# zipped with python in the conda-forge pinning; must have the same length
+is_python_min:
+  - false

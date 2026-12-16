@@ -1,0 +1,89 @@
+schema_version: 1
+
+context:
+  # OpenROAD quarterly release tag (e.g. 26Q1). Bumped nightly by
+  # .github/check_upstream.py when a newer tag appears.
+  version: "26Q1"
+  # OR-Tools and CUDD versions this OpenROAD release builds against
+  # (OR_TOOLS_VERSION_* and CUDD_VERSION in etc/DependencyInstaller.sh).
+  # conda-forge only has OR-Tools 9.6, so use Google's C++ binary release.
+  ortools_version: "9.11"
+  ortools_build: "4210"
+  cudd_version: "3.0.0"
+
+package:
+  name: openroad
+  version: ${{ version }}
+
+source:
+  # git (not a release tarball) so the OpenSTA and ABC submodules come along
+  - git: https://github.com/The-OpenROAD-Project/OpenROAD.git
+    tag: ${{ version }}
+  - git: https://github.com/The-OpenROAD-Project/cudd.git
+    tag: ${{ cudd_version }}
+    target_directory: cudd
+  - url: https://github.com/google/or-tools/releases/download/v${{ ortools_version }}/or-tools_amd64_almalinux-9_cpp_v${{ ortools_version }}.${{ ortools_build }}.tar.gz
+    sha256: 9fcf7f35165db77e243a76bcfdf3853fb9788163a46a53f3762b7240aee96a20
+    target_directory: ortools
+
+build:
+  number: 0
+  skip:
+    # OR-Tools binaries are x86_64 Linux only
+    - not (linux and x86_64)
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - ninja
+    - make
+    - pkg-config
+    - bison
+    - flex
+    - swig 4.3.*
+    - autoconf
+    - automake
+    - libtool
+    - git
+  host:
+    - python
+    - libboost-devel 1.86.*
+    - eigen 3.4.*
+    - spdlog 1.15.*
+    - fmt
+    - lemon 1.3.1
+    - yaml-cpp
+    - tk 8.6.*
+    - zlib
+  # run: none extra (libortools.so ships in this package; the rest come from run_exports)
+
+tests:
+  - script:
+      - openroad -version
+      - openroad -version | grep -F "${{ version }}"
+      # core commands are present (Hammer pins a specific release; see the README)
+      - printf 'foreach c {read_lef read_liberty global_placement detailed_route extract_parasitics write_sdf place_pins tapcell pdngen} { if {[info commands $c] eq ""} { error "missing $c" } }\nputs "commands OK"\n' > cmds.tcl
+      - openroad -no_init -exit cmds.tcl
+
+about:
+  homepage: https://theopenroadproject.org/
+  repository: https://github.com/The-OpenROAD-Project/OpenROAD
+  documentation: https://openroad.readthedocs.io/
+  summary: OpenROAD RTL-to-GDS physical design tool (command-line build)
+  description: |
+    OpenROAD is an integrated chip physical design tool covering floorplanning,
+    placement, clock tree synthesis, routing, parasitic extraction and static
+    timing analysis (OpenSTA). This package is built from an OpenROAD release
+    tag without the GUI and Python interface, and bundles the OR-Tools
+    runtime library it links against.
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - jimfangx

@@ -1,0 +1,3 @@
+.*.swp
+build_artifacts/
+__pycache__/
