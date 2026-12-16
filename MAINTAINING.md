@@ -21,10 +21,12 @@ conda-forge libraries, plus:
 ## Hammer / Chipyard compatibility
 
 Hammer's OpenROAD plugin uses OpenSTA's *corners* API (`define_corners`,
-`read_liberty -corner`), which OpenSTA replaced with *scenes* in early 2026. `26Q1` is
-the last release with corners, so Chipyard pins `openroad=26Q1`. The nightly job keeps
-publishing newer releases; older versions stay on the channel. Move the Chipyard pin
-only after porting Hammer's plugin.
+`read_liberty -corner`). OpenSTA replaced corners with *scenes*: from `26Q2`,
+`define_corners` is a deprecated wrapper, and current development builds drop it and
+`read_liberty -corner` entirely. Chipyard pins `openroad=26Q1`, the release its Sky130
+flow is tested with; `26Q2` and later are untested with Hammer. The nightly job keeps
+publishing newer releases and older versions stay on the channel, so move the Chipyard
+pin only after testing (or porting) Hammer's plugin.
 
 ## One-time setup
 
