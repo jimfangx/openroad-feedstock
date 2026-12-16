@@ -1,6 +1,6 @@
-# Upload target for the ucb-bar Anaconda channel (see conda-forge.yml)
+# Upload target: the jimfangx Anaconda channel (see conda-forge.yml)
 channel_targets:
-  - ucb-bar main
+  - jimfangx main
 
 # The bundled OR-Tools binary release is built on AlmaLinux 9 (glibc 2.34).
 c_stdlib_version:

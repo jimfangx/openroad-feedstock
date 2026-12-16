@@ -13,7 +13,7 @@
 #
 # The CI builds packages for commits and pull requests, and uploads them to
 # Anaconda Cloud for builds of the branch named in upload_on_branch. The
-# channel and label (ucb-bar/main) are set in recipe/conda_build_config.yaml. Uploads need an
+# channel and label (jimfangx/main) are set in recipe/conda_build_config.yaml. Uploads need an
 # Anaconda API token in the BINSTAR_TOKEN repository (or organization) secret.
 #
 # .github/workflows/check-upstream.yml (not generated) checks nightly for a new
@@ -29,7 +29,7 @@ provider:
   win: None
 upload_on_branch: main
 github:
-  user_or_org: ucb-bar
+  user_or_org: jimfangx
   repo_name: openroad-feedstock
   branch_name: main
   tooling_branch_name: main
