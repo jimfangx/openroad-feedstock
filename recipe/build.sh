@@ -19,13 +19,16 @@ cmake -S "$SRC_DIR" -B build -G Ninja ${CMAKE_ARGS} \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \
     -DCMAKE_PREFIX_PATH="$PREFIX;$ORTOOLS_ROOT" \
     -Dortools_ROOT="$ORTOOLS_ROOT" \
-    -DCUDD_DIR="$SRC_DIR/cudd-install" \
     -DUSE_SYSTEM_BOOST=ON \
     -DENABLE_TESTS=OFF \
     -DBUILD_GUI=OFF \
     -DBUILD_PYTHON=OFF \
     -DBUILD_TCLX=OFF \
-    -DPython3_EXECUTABLE="$PYTHON"
+    `# conda's CMAKE_ARGS restrict find_* to the host/build prefixes, so point` \
+    `# OpenSTA at CUDD (in the work dir) and FlexLexer.h (in the build env) directly` \
+    -DCUDD_LIB="$SRC_DIR/cudd-install/lib/libcudd.a" \
+    -DCUDD_HEADER="$SRC_DIR/cudd-install/include/cudd.h" \
+    -DFLEX_INCLUDE_DIR="$BUILD_PREFIX/include"
 cmake --build build -j"${CPU_COUNT}"
 cmake --install build
 
