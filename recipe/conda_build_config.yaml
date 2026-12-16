@@ -13,3 +13,8 @@ python:
 # zipped with python in the conda-forge pinning; must have the same length
 is_python_min:
   - false
+
+# OpenROAD 26Q1 builds against spdlog 1.15, which needs fmt 11 (the conda-forge
+# pinning has moved to fmt 12).
+fmt:
+  - "11.2"
