@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bump recipe/recipe.yaml to the newest OpenROAD quarterly release tag, if there is one.
 
-OpenROAD tags releases quarterly (26Q1, 26Q2, ...). Each release pins the OR-Tools and
-CUDD versions it builds against in etc/DependencyInstaller.sh, so a bump also updates
+OpenROAD tags releases quarterly (26Q1, 26Q2, ...). Each release pins the OR-Tools, CUDD
+and LEMON versions it builds against in etc/DependencyInstaller.sh, so a bump also updates
 those (and the OR-Tools download checksum) from the new tag.
 
 Run nightly by .github/workflows/check-upstream.yml. Uses only the Python standard
@@ -59,7 +59,7 @@ def latest_upstream() -> str:
 
 
 def dependency_versions(tag: str) -> dict:
-    """OR-Tools and CUDD versions pinned by the release's dependency installer."""
+    """OR-Tools, CUDD and LEMON versions pinned by the release's dependency installer."""
     script = fetch(DEPENDENCY_INSTALLER.format(tag=tag)).decode()
 
     def value(name: str) -> str:
@@ -72,7 +72,12 @@ def dependency_versions(tag: str) -> dict:
     small = value("OR_TOOLS_VERSION_SMALL").replace("${OR_TOOLS_VERSION_BIG}", big)
     if not small.startswith(big + "."):
         raise ValueError(f"unexpected OR-Tools version {small!r} for {big!r}")
-    return {"ortools_version": big, "ortools_build": small[len(big) + 1:], "cudd_version": value("CUDD_VERSION")}
+    return {
+        "ortools_version": big,
+        "ortools_build": small[len(big) + 1:],
+        "cudd_version": value("CUDD_VERSION"),
+        "lemon_version": value("LEMON_VERSION"),
+    }
 
 
 def sha256_of(url: str) -> str:
