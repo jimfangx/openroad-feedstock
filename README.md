@@ -1,7 +1,7 @@
 About openroad-feedstock
 ========================
 
-Feedstock license: [BSD-3-Clause](https://github.com/ucb-bar/openroad-feedstock/blob/main/LICENSE.txt)
+Feedstock license: [BSD-3-Clause](https://github.com/jimfangx/openroad-feedstock/blob/main/LICENSE.txt)
 
 Home: https://theopenroadproject.org/
 
@@ -26,8 +26,8 @@ Current build status
 <table><tr>
     <td>GitHub Actions</td>
     <td>
-      <a href="https://github.com/ucb-bar/openroad-feedstock/actions/workflows/conda-build.yml">
-        <img src="https://github.com/ucb-bar/openroad-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
+      <a href="https://github.com/jimfangx/openroad-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/jimfangx/openroad-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
     </td>
   </tr>
@@ -38,15 +38,15 @@ Current release info
 
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
-| [![Conda Recipe](https://img.shields.io/badge/recipe-openroad-green.svg)](https://anaconda.org/ucb-bar/openroad) | [![Conda Downloads](https://img.shields.io/conda/dn/ucb-bar/openroad.svg)](https://anaconda.org/ucb-bar/openroad) | [![Conda Version](https://img.shields.io/conda/vn/ucb-bar/openroad.svg)](https://anaconda.org/ucb-bar/openroad) | [![Conda Platforms](https://img.shields.io/conda/pn/ucb-bar/openroad.svg)](https://anaconda.org/ucb-bar/openroad) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-openroad-green.svg)](https://anaconda.org/jimfangx/openroad) | [![Conda Downloads](https://img.shields.io/conda/dn/jimfangx/openroad.svg)](https://anaconda.org/jimfangx/openroad) | [![Conda Version](https://img.shields.io/conda/vn/jimfangx/openroad.svg)](https://anaconda.org/jimfangx/openroad) | [![Conda Platforms](https://img.shields.io/conda/pn/jimfangx/openroad.svg)](https://anaconda.org/jimfangx/openroad) |
 
 Installing openroad
 ===================
 
-Installing `openroad` from the `ucb-bar` channel can be achieved by adding `ucb-bar` to your channels with:
+Installing `openroad` from the `jimfangx` channel can be achieved by adding `jimfangx` to your channels with:
 
 ```
-conda config --add channels ucb-bar
+conda config --add channels jimfangx
 conda config --set channel_priority strict
 ```
 
@@ -92,7 +92,7 @@ It is possible to list all of the versions of `openroad` available on your platf
 <summary>With conda</summary>
 
 ```
-conda search openroad --channel ucb-bar
+conda search openroad --channel jimfangx
 ```
 
 </details>
@@ -101,7 +101,7 @@ conda search openroad --channel ucb-bar
 <summary>With mamba</summary>
 
 ```
-mamba search openroad --channel ucb-bar
+mamba search openroad --channel jimfangx
 ```
 
 </details>
@@ -110,7 +110,7 @@ mamba search openroad --channel ucb-bar
 <summary>With pixi</summary>
 
 ```
-pixi search openroad --channel ucb-bar
+pixi search openroad --channel jimfangx
 ```
 
 </details>
@@ -120,13 +120,13 @@ pixi search openroad --channel ucb-bar
 
 ```
 # Search all versions available on your platform:
-mamba repoquery search openroad --channel ucb-bar
+mamba repoquery search openroad --channel jimfangx
 
 # List packages depending on `openroad`:
-mamba repoquery whoneeds openroad --channel ucb-bar
+mamba repoquery whoneeds openroad --channel jimfangx
 
 # List dependencies of `openroad`:
-mamba repoquery depends openroad --channel ucb-bar
+mamba repoquery depends openroad --channel jimfangx
 ```
 
 </details>
@@ -142,9 +142,9 @@ package version, please fork this repository and submit a PR. Upon submission,
 your changes will be run on the appropriate platforms to give the reviewer an
 opportunity to confirm that the changes result in a successful build. Once
 merged, the recipe will be re-built and uploaded automatically to the
-`ucb-bar` channel, whereupon the built conda packages will be available for
-everybody to install and use from the `ucb-bar` channel.
-Note that all branches in the ucb-bar/openroad-feedstock are
+`jimfangx` channel, whereupon the built conda packages will be available for
+everybody to install and use from the `jimfangx` channel.
+Note that all branches in the jimfangx/openroad-feedstock are
 immediately built and any created packages are uploaded, so PRs should be based
 on branches in forks, and branches in the main repository should only be used to
 build distinct package versions.
